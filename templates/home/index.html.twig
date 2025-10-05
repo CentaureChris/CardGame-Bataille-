@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}LA BATAILLE{% endblock %}
+
+{% block body %}
+<main class="home-page">
+    <section>
+        <h1>Bonjour {{ user.username }} </h1>
+    </section>
+    <section class="home-card">
+        <h1 class="home-title">Mes stats</h1>
+        <table id="table_stats">
+            <thead>
+                <th>Victoire</th>
+                <th>Nul</th>
+                <th>Défaite</th>
+            </thead>
+            <tbody>
+                <td>{{user.win}}</td>
+                <td>{{user.draw}}</td>
+                <td>{{user.loss}}</td>
+            </tbody>
+        </table>
+    </section>
+    <section class="home-card">
+        <h1 class="home-title">La Bataille</h1>
+        <p class="home-subtitle">Affrontez votre adversaire carte apres carte et remportez le paquet complet. Preparez-vous a entrer dans l'arene.</p>
+
+        <div class="home-actions">
+            <a href="{{ path('app_battle') }}" class="battle-button home-button">Lancer la bataille</a>
+        </div>
+
+        {# <span class="home-secondary-link">Envie de regler les comptes plus tard ? <a href="{{ path('app_login') }}">Connectez-vous</a> ou <a href="{{ path('app_register') }}">inscrivez-vous</a> maintenant.</span> #}
+    </section>
+</main>
+{% endblock %}

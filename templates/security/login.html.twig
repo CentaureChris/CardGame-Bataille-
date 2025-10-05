@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+<main class="auth-page">
+    <section class="auth-card">
+        <h1 class="auth-title">Connexion</h1>
+        <p class="auth-description">Rejoignez la table et continuez votre partie en toute securite.</p>
+
+        {% if error %}
+            <div class="auth-alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        {% if app.user %}
+            <p class="auth-secondary">Connecte en tant que {{ app.user.userIdentifier }} · <a href="{{ path('app_logout') }}">Se deconnecter</a></p>
+        {% else %}
+            <form method="post" class="auth-form">
+                <div class="auth-field">
+                    <label for="username" class="auth-label">Identifiant</label>
+                    <input type="text" value="{{ last_username }}" name="_username" id="username" class="auth-input" autocomplete="username" required autofocus>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password" class="auth-label">Mot de passe</label>
+                    <input type="password" name="_password" id="password" class="auth-input" autocomplete="current-password" required>
+                </div>
+
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                <button class="auth-button" type="submit">Entrer dans l'arene</button>
+            </form>
+            <p class="auth-secondary">Pas encore de compte ? <a href="{{ path('app_register') }}">Inscrivez-vous</a></p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+<main class="auth-page">
+    <section class="auth-card">
+        <h1 class="auth-title">Inscription</h1>
+        <p class="auth-description">Creez votre profil et defiez vos adversaires sur le champ de bataille.</p>
+
+        {{ form_start(registrationForm, { attr: { class: 'auth-form' } }) }}
+            {% if registrationForm.vars.errors|length > 0 %}
+                <div class="auth-alert">{{ form_errors(registrationForm) }}</div>
+            {% endif %}
+
+            <div class="auth-field">
+                {{ form_label(registrationForm.username, 'Identifiant', { label_attr: { class: 'auth-label' } }) }}
+                {{ form_widget(registrationForm.username, { attr: { class: 'auth-input' } }) }}
+                {{ form_errors(registrationForm.username) }}
+            </div>
+
+            <div class="auth-field">
+                {{ form_label(registrationForm.plainPassword, 'Mot de passe', { label_attr: { class: 'auth-label' } }) }}
+                {{ form_widget(registrationForm.plainPassword, { attr: { class: 'auth-input' } }) }}
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            <div class="auth-field auth-checkbox">
+                {{ form_widget(registrationForm.agreeTerms) }}
+                {{ form_label(registrationForm.agreeTerms, null, { label_attr: { class: 'auth-label' } }) }}
+                {{ form_errors(registrationForm.agreeTerms) }}
+            </div>
+
+            <button type="submit" class="auth-button">Rejoindre la bataille</button>
+        {{ form_end(registrationForm) }}
+
+        <p class="auth-secondary">Deja inscrit ? <a href="{{ path('app_login') }}">Connectez-vous</a></p>
+    </section>
+</main>
+{% endblock %}

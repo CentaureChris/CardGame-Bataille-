@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}LA BATAILLE{% endblock %}
+
+{% block body %}
+<main class="battle-page" data-battle-deck-id="{{ Deck_ID }}">
+    <a href="{{ path('app_logout') }}"><button id="logout_button">Se déconnecter</button></a>
+    <header class="battle-header">
+        <h1>La Bataille</h1>
+        <p class="battle-status">
+            {% if remaining is not null %}
+                {{ remaining }} cartes restantes dans le paquet
+            {% endif %}
+        </p>
+    </header>
+
+    <section class="battle-table">
+        <article class="battle-pile">
+            <h2 class="battle-pile-title">Joueur 1</h2>
+            <div class="battle-card">
+                {% if Card_P1 %}
+                    <img src="{{ Card_P1 }}" alt="Carte du joueur 1">
+                {% else %}
+                    <span class="battle-card-placeholder">Piochez pour reveler la carte</span>
+                {% endif %}
+            </div>
+            <p class="battle-count">Cartes gagnees : {{ Pile_P1 }}</p>
+        </article>
+
+        <article class="battle-pile battle-pile--draw">
+            <h2 class="battle-pile-title">Pile de guerre</h2>
+            <div class="battle-card">
+                <span class="battle-card-placeholder">{{ Pile_Draw }} carte{{ Pile_Draw > 1 ? 's' : '' }} en jeu</span>
+            </div>
+        </article>
+
+        <article class="battle-pile">
+            <h2 class="battle-pile-title">Joueur 2</h2>
+            <div class="battle-card">
+                {% if Card_P2 %}
+                    <img src="{{ Card_P2 }}" alt="Carte du joueur 2">
+                {% else %}
+                    <span class="battle-card-placeholder">Piochez pour reveler la carte</span>
+                {% endif %}
+            </div>
+            <p class="battle-count">Cartes gagnees : {{ Pile_P2 }}</p>
+        </article>
+    </section>
+
+    <section class="battle-controls">
+        <form method="post">
+            <input type="hidden" name="action" value="draw">
+            <button class="battle-button" type="submit">Piocher</button>
+        </form>
+        <form method="post">
+            <input type="hidden" name="action" value="restart">
+            <button class="battle-button" type="submit">Recommencer</button>
+        </form>
+    </section>
+
+    {% if remaining is same as(0) %}
+        <p class="battle-result">{{ result }}</p>
+    {% endif %}
+</main>
+{% endblock %}
